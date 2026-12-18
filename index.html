@@ -1,0 +1,834 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Brocamp Campus — Student Portal Login</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <main class="portal">
+    <!-- LEFT (Desktop) / TOP (Mobile): Festive Winter Panel -->
+    <section class="festive-panel" aria-label="Christmas Under the Midnight Sky">
+      <!-- Ambient Starry Sky Backdrop -->
+      <svg class="sky-stars" viewBox="0 0 800 460" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <!-- Subtle Stars -->
+        <g fill="#EAF4FF">
+          <circle cx="92" cy="135" r="1.4" opacity="0.55"/>
+          <circle cx="164" cy="196" r="1.1" opacity="0.4"/>
+          <circle cx="238" cy="128" r="1.6" opacity="0.65"/>
+          <circle cx="318" cy="175" r="1.2" opacity="0.45"/>
+          <circle cx="445" cy="132" r="1.5" opacity="0.6"/>
+          <circle cx="515" cy="188" r="1.2" opacity="0.4"/>
+          <circle cx="630" cy="148" r="1.4" opacity="0.55"/>
+          <circle cx="716" cy="118" r="1.4" opacity="0.55"/>
+          <circle cx="748" cy="212" r="1.3" opacity="0.45"/>
+          <circle cx="62" cy="252" r="1.3" opacity="0.45"/>
+          <circle cx="372" cy="238" r="1.1" opacity="0.35"/>
+          <circle cx="566" cy="248" r="1.5" opacity="0.5"/>
+          <circle cx="696" cy="268" r="1.2" opacity="0.4"/>
+        </g>
+        <!-- Four-Point Sparkle Stars -->
+        <g fill="#E0A526">
+          <path d="M138 152 L141 160 L149 163 L141 166 L138 174 L135 166 L127 163 L135 160 Z" opacity="0.82"/>
+          <path d="M542 126 L544.5 132.5 L551 135 L544.5 137.5 L542 144 L539.5 137.5 L533 135 L539.5 132.5 Z" opacity="0.78"/>
+          <path d="M724 176 L726 181 L731 183 L726 185 L724 190 L722 185 L717 183 L722 181 Z" opacity="0.68"/>
+        </g>
+      </svg>
+
+      <!-- Two Independent Christmas Light Strings -->
+      <svg class="lights-canopy" viewBox="0 0 800 132" preserveAspectRatio="xMidYMin meet" aria-hidden="true">
+        <defs>
+          <radialGradient id="gold-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#EAF4FF" stop-opacity="0.72"/>
+            <stop offset="38%" stop-color="#E0A526" stop-opacity="0.62"/>
+            <stop offset="100%" stop-color="#E0A526" stop-opacity="0"/>
+          </radialGradient>
+          <radialGradient id="berry-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#EAF4FF" stop-opacity="0.65"/>
+            <stop offset="40%" stop-color="#9B1B4B" stop-opacity="0.76"/>
+            <stop offset="100%" stop-color="#9B1B4B" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- STRING 1: Phone Number Validity (Golden Glow) -->
+        <g class="light-string light-string--phone">
+          <path class="wire" d="M 0 14 Q 200 72 400 22 Q 600 72 800 14" fill="none" stroke="#EAF4FF" stroke-opacity="0.22" stroke-width="2.4" stroke-linecap="round"/>
+
+          <g class="bulb bulb--gold" transform="translate(72 31.4)">
+            <circle class="bulb-halo" cx="0" cy="14" r="24" fill="url(#gold-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="5" rx="1.4"/>
+            <path class="bulb-glass" d="M-4.5 5 C-6.5 11 -5.2 21 0 22.5 C5.2 21 6.5 11 4.5 5 Z"/>
+            <ellipse class="bulb-core" cx="0" cy="13.5" rx="2.3" ry="4.5"/>
+            <ellipse class="bulb-glint" cx="-2" cy="10" rx="1" ry="2.4"/>
+          </g>
+
+          <g class="bulb bulb--gold" transform="translate(152 42.5)">
+            <circle class="bulb-halo" cx="0" cy="14" r="24" fill="url(#gold-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="5" rx="1.4"/>
+            <path class="bulb-glass" d="M-4.5 5 C-6.5 11 -5.2 21 0 22.5 C5.2 21 6.5 11 4.5 5 Z"/>
+            <ellipse class="bulb-core" cx="0" cy="13.5" rx="2.3" ry="4.5"/>
+            <ellipse class="bulb-glint" cx="-2" cy="10" rx="1" ry="2.4"/>
+          </g>
+
+          <g class="bulb bulb--gold" transform="translate(232 45)">
+            <circle class="bulb-halo" cx="0" cy="14" r="24" fill="url(#gold-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="5" rx="1.4"/>
+            <path class="bulb-glass" d="M-4.5 5 C-6.5 11 -5.2 21 0 22.5 C5.2 21 6.5 11 4.5 5 Z"/>
+            <ellipse class="bulb-core" cx="0" cy="13.5" rx="2.3" ry="4.5"/>
+            <ellipse class="bulb-glint" cx="-2" cy="10" rx="1" ry="2.4"/>
+          </g>
+
+          <g class="bulb bulb--gold" transform="translate(312 38.8)">
+            <circle class="bulb-halo" cx="0" cy="14" r="24" fill="url(#gold-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="5" rx="1.4"/>
+            <path class="bulb-glass" d="M-4.5 5 C-6.5 11 -5.2 21 0 22.5 C5.2 21 6.5 11 4.5 5 Z"/>
+            <ellipse class="bulb-core" cx="0" cy="13.5" rx="2.3" ry="4.5"/>
+            <ellipse class="bulb-glint" cx="-2" cy="10" rx="1" ry="2.4"/>
+          </g>
+
+          <g class="bulb bulb--gold" transform="translate(400 22)">
+            <circle class="bulb-halo" cx="0" cy="14" r="24" fill="url(#gold-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="5" rx="1.4"/>
+            <path class="bulb-glass" d="M-4.5 5 C-6.5 11 -5.2 21 0 22.5 C5.2 21 6.5 11 4.5 5 Z"/>
+            <ellipse class="bulb-core" cx="0" cy="13.5" rx="2.3" ry="4.5"/>
+            <ellipse class="bulb-glint" cx="-2" cy="10" rx="1" ry="2.4"/>
+          </g>
+
+          <g class="bulb bulb--gold" transform="translate(488 38.8)">
+            <circle class="bulb-halo" cx="0" cy="14" r="24" fill="url(#gold-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="5" rx="1.4"/>
+            <path class="bulb-glass" d="M-4.5 5 C-6.5 11 -5.2 21 0 22.5 C5.2 21 6.5 11 4.5 5 Z"/>
+            <ellipse class="bulb-core" cx="0" cy="13.5" rx="2.3" ry="4.5"/>
+            <ellipse class="bulb-glint" cx="-2" cy="10" rx="1" ry="2.4"/>
+          </g>
+
+          <g class="bulb bulb--gold" transform="translate(568 45)">
+            <circle class="bulb-halo" cx="0" cy="14" r="24" fill="url(#gold-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="5" rx="1.4"/>
+            <path class="bulb-glass" d="M-4.5 5 C-6.5 11 -5.2 21 0 22.5 C5.2 21 6.5 11 4.5 5 Z"/>
+            <ellipse class="bulb-core" cx="0" cy="13.5" rx="2.3" ry="4.5"/>
+            <ellipse class="bulb-glint" cx="-2" cy="10" rx="1" ry="2.4"/>
+          </g>
+
+          <g class="bulb bulb--gold" transform="translate(648 42.5)">
+            <circle class="bulb-halo" cx="0" cy="14" r="24" fill="url(#gold-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="5" rx="1.4"/>
+            <path class="bulb-glass" d="M-4.5 5 C-6.5 11 -5.2 21 0 22.5 C5.2 21 6.5 11 4.5 5 Z"/>
+            <ellipse class="bulb-core" cx="0" cy="13.5" rx="2.3" ry="4.5"/>
+            <ellipse class="bulb-glint" cx="-2" cy="10" rx="1" ry="2.4"/>
+          </g>
+
+          <g class="bulb bulb--gold" transform="translate(728 31.4)">
+            <circle class="bulb-halo" cx="0" cy="14" r="24" fill="url(#gold-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="5" rx="1.4"/>
+            <path class="bulb-glass" d="M-4.5 5 C-6.5 11 -5.2 21 0 22.5 C5.2 21 6.5 11 4.5 5 Z"/>
+            <ellipse class="bulb-core" cx="0" cy="13.5" rx="2.3" ry="4.5"/>
+            <ellipse class="bulb-glint" cx="-2" cy="10" rx="1" ry="2.4"/>
+          </g>
+        </g>
+
+        <!-- STRING 2: Password Validity (Berry & Frost Glow) -->
+        <g class="light-string light-string--password">
+          <path class="wire" d="M 0 48 Q 400 128 800 48" fill="none" stroke="#EAF4FF" stroke-opacity="0.2" stroke-width="2.2" stroke-linecap="round"/>
+
+          <g class="bulb bulb--berry" transform="translate(112 67.3)">
+            <circle class="bulb-halo" cx="0" cy="13" r="24" fill="url(#berry-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="4.8" rx="1.4"/>
+            <circle class="bulb-glass" cx="0" cy="13" r="7.8"/>
+            <circle class="bulb-core" cx="0" cy="13" r="3.4"/>
+            <ellipse class="bulb-glint" cx="-2.6" cy="10.2" rx="1.6" ry="2.2" transform="rotate(-25 -2.6 10.2)"/>
+          </g>
+
+          <g class="bulb bulb--berry" transform="translate(192 77.2)">
+            <circle class="bulb-halo" cx="0" cy="13" r="24" fill="url(#berry-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="4.8" rx="1.4"/>
+            <circle class="bulb-glass" cx="0" cy="13" r="7.8"/>
+            <circle class="bulb-core" cx="0" cy="13" r="3.4"/>
+            <ellipse class="bulb-glint" cx="-2.6" cy="10.2" rx="1.6" ry="2.2" transform="rotate(-25 -2.6 10.2)"/>
+          </g>
+
+          <g class="bulb bulb--berry" transform="translate(272 83.9)">
+            <circle class="bulb-halo" cx="0" cy="13" r="24" fill="url(#berry-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="4.8" rx="1.4"/>
+            <circle class="bulb-glass" cx="0" cy="13" r="7.8"/>
+            <circle class="bulb-core" cx="0" cy="13" r="3.4"/>
+            <ellipse class="bulb-glint" cx="-2.6" cy="10.2" rx="1.6" ry="2.2" transform="rotate(-25 -2.6 10.2)"/>
+          </g>
+
+          <g class="bulb bulb--berry" transform="translate(352 87.4)">
+            <circle class="bulb-halo" cx="0" cy="13" r="24" fill="url(#berry-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="4.8" rx="1.4"/>
+            <circle class="bulb-glass" cx="0" cy="13" r="7.8"/>
+            <circle class="bulb-core" cx="0" cy="13" r="3.4"/>
+            <ellipse class="bulb-glint" cx="-2.6" cy="10.2" rx="1.6" ry="2.2" transform="rotate(-25 -2.6 10.2)"/>
+          </g>
+
+          <g class="bulb bulb--berry" transform="translate(448 87.4)">
+            <circle class="bulb-halo" cx="0" cy="13" r="24" fill="url(#berry-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="4.8" rx="1.4"/>
+            <circle class="bulb-glass" cx="0" cy="13" r="7.8"/>
+            <circle class="bulb-core" cx="0" cy="13" r="3.4"/>
+            <ellipse class="bulb-glint" cx="-2.6" cy="10.2" rx="1.6" ry="2.2" transform="rotate(-25 -2.6 10.2)"/>
+          </g>
+
+          <g class="bulb bulb--berry" transform="translate(528 83.9)">
+            <circle class="bulb-halo" cx="0" cy="13" r="24" fill="url(#berry-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="4.8" rx="1.4"/>
+            <circle class="bulb-glass" cx="0" cy="13" r="7.8"/>
+            <circle class="bulb-core" cx="0" cy="13" r="3.4"/>
+            <ellipse class="bulb-glint" cx="-2.6" cy="10.2" rx="1.6" ry="2.2" transform="rotate(-25 -2.6 10.2)"/>
+          </g>
+
+          <g class="bulb bulb--berry" transform="translate(608 77.2)">
+            <circle class="bulb-halo" cx="0" cy="13" r="24" fill="url(#berry-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="4.8" rx="1.4"/>
+            <circle class="bulb-glass" cx="0" cy="13" r="7.8"/>
+            <circle class="bulb-core" cx="0" cy="13" r="3.4"/>
+            <ellipse class="bulb-glint" cx="-2.6" cy="10.2" rx="1.6" ry="2.2" transform="rotate(-25 -2.6 10.2)"/>
+          </g>
+
+          <g class="bulb bulb--berry" transform="translate(688 67.3)">
+            <circle class="bulb-halo" cx="0" cy="13" r="24" fill="url(#berry-halo)"/>
+            <rect class="bulb-cap" x="-3.2" y="0" width="6.4" height="4.8" rx="1.4"/>
+            <circle class="bulb-glass" cx="0" cy="13" r="7.8"/>
+            <circle class="bulb-core" cx="0" cy="13" r="3.4"/>
+            <ellipse class="bulb-glint" cx="-2.6" cy="10.2" rx="1.6" ry="2.2" transform="rotate(-25 -2.6 10.2)"/>
+          </g>
+        </g>
+      </svg>
+
+      <!-- Editorial Branding & Holiday Greeting -->
+      <header class="festive-copy">
+        <!-- Reusable Official Brototype Logo (Light Variant on Midnight Background) -->
+        <div class="festive-brand">
+          <svg class="brototype-logo brototype-logo--on-dark" viewBox="0 0 216 56" role="img" aria-label="Brototype — Brother You Never Had">
+            <defs>
+              <linearGradient id="totype-dark-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#EAF4FF" stop-opacity="0.92"/>
+                <stop offset="100%" stop-color="#EAF4FF" stop-opacity="0.68"/>
+              </linearGradient>
+            </defs>
+            <rect class="brototype-logo__box" x="0" y="0" width="84" height="39"/>
+            <text class="brototype-logo__bro" x="42" y="31.5" text-anchor="middle">BRO</text>
+            <text class="brototype-logo__totype" x="90" y="31.5" fill="url(#totype-dark-grad)">TOTYPE</text>
+            <text class="brototype-logo__tagline" x="0.5" y="53" textLength="213" lengthAdjust="spacing">BROTHER YOU NEVER HAD</text>
+          </svg>
+
+          <!-- CSS-Only Animated Santa Hat (Left Tree -> Pause -> Logo Crown) -->
+          <span class="festive-hat" aria-hidden="true">
+            <svg class="festive-hat__svg" viewBox="0 0 64 52" fill="none">
+              <ellipse cx="30" cy="44" rx="22" ry="4" fill="#0B1D3A" opacity="0.32"/>
+              <path d="M11 36 Q16 10 38 7 Q49 6 55 18 Q43 16 33 21 Q41 28 48 36 Z" fill="#9B1B4B"/>
+              <path d="M33 21 Q43 16 55 18 Q49 10 41 8 Q34 14 33 21 Z" fill="#0B1D3A" opacity="0.18"/>
+              <path d="M14 34 Q22 18 35 11" stroke="#EAF4FF" stroke-opacity="0.24" stroke-width="1.6" stroke-linecap="round"/>
+              <rect x="7" y="33" width="45" height="10" rx="5" fill="#EAF4FF" stroke="#0B1D3A" stroke-opacity="0.24" stroke-width="1.2"/>
+              <circle cx="15" cy="36" r="3.4" fill="#EAF4FF"/>
+              <circle cx="29" cy="35.5" r="3.8" fill="#EAF4FF"/>
+              <circle cx="43" cy="36" r="3.4" fill="#EAF4FF"/>
+              <circle cx="55.5" cy="19.5" r="6.2" fill="#EAF4FF" stroke="#0B1D3A" stroke-opacity="0.22" stroke-width="1.1"/>
+            </svg>
+          </span>
+        </div>
+
+        <span class="season-badge">
+          <svg width="12" height="12" viewBox="0 0 16 16" aria-hidden="true">
+            <path d="M8 0 L9.8 6.2 L16 8 L9.8 9.8 L8 16 L6.2 9.8 L0 8 L6.2 6.2 Z" fill="#E0A526"/>
+          </svg>
+          Winter Edition · Campus Portal
+        </span>
+       
+      </header>
+
+      <!-- Custom Layered Winter Scene: Moon, Snow Mountains, Midnight-Frost Tree, Gifts -->
+      <svg class="winter-scene" width="100%" viewBox="0 0 800 385" preserveAspectRatio="xMidYMax meet" aria-hidden="true">
+        <defs>
+          <radialGradient id="moon-halo" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#EAF4FF" stop-opacity="0.24"/>
+            <stop offset="48%" stop-color="#EAF4FF" stop-opacity="0.06"/>
+            <stop offset="100%" stop-color="#0B1D3A" stop-opacity="0"/>
+          </radialGradient>
+          <linearGradient id="mountain-back" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EAF4FF" stop-opacity="0.14"/>
+            <stop offset="100%" stop-color="#EAF4FF" stop-opacity="0.03"/>
+          </linearGradient>
+          <linearGradient id="mountain-mid" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EAF4FF" stop-opacity="0.09"/>
+            <stop offset="100%" stop-color="#0B1D3A" stop-opacity="0"/>
+          </linearGradient>
+          <linearGradient id="snow-hill-far" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EAF4FF" stop-opacity="0.78"/>
+            <stop offset="100%" stop-color="#EAF4FF" stop-opacity="0.6"/>
+          </linearGradient>
+          <linearGradient id="snow-hill-near" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="#EAF4FF" stop-opacity="1"/>
+            <stop offset="100%" stop-color="#EAF4FF" stop-opacity="0.88"/>
+          </linearGradient>
+          <radialGradient id="star-aura" cx="50%" cy="50%" r="50%">
+            <stop offset="0%" stop-color="#EAF4FF" stop-opacity="0.88"/>
+            <stop offset="35%" stop-color="#E0A526" stop-opacity="0.52"/>
+            <stop offset="100%" stop-color="#E0A526" stop-opacity="0"/>
+          </radialGradient>
+        </defs>
+
+        <!-- Crescent Moon & Ambient Halo above Right Mountain Ridge -->
+        <circle cx="672" cy="64" r="95" fill="url(#moon-halo)"/>
+        <path d="M680 34 A27 27 0 1 0 704 75 A22 22 0 1 1 680 34 Z" fill="#EAF4FF" opacity="0.9"/>
+        <path d="M598 76 L600.2 81.8 L606 84 L600.2 86.2 L598 92 L595.8 86.2 L590 84 L595.8 81.8 Z" fill="#E0A526" opacity="0.82"/>
+        <circle cx="208" cy="72" r="1.6" fill="#EAF4FF" opacity="0.55"/>
+        <circle cx="292" cy="48" r="1.3" fill="#EAF4FF" opacity="0.45"/>
+        <circle cx="520" cy="54" r="1.5" fill="#EAF4FF" opacity="0.55"/>
+
+        <!-- Back Snow-Capped Mountain Range -->
+        <g>
+          <polygon points="-20,340 135,148 295,340" fill="url(#mountain-back)"/>
+          <polygon points="135,148 205,232 166,220 144,244 120,214 94,230" fill="#EAF4FF" opacity="0.88"/>
+
+          <polygon points="210,340 400,118 595,340" fill="#EAF4FF" opacity="0.08"/>
+          <polygon points="400,118 475,206 435,194 410,218 386,188 352,208" fill="#EAF4FF" opacity="0.72"/>
+
+          <polygon points="510,340 675,154 820,340" fill="url(#mountain-back)"/>
+          <polygon points="675,154 744,232 708,218 682,242 658,212 630,228" fill="#EAF4FF" opacity="0.88"/>
+        </g>
+
+        <!-- Mid Mountain Ridges & Distant Silhouette Pines -->
+        <g>
+          <polygon points="-20,350 70,225 190,350" fill="url(#mountain-mid)"/>
+          <polygon points="70,225 118,278 92,268 74,286 55,264 36,276" fill="#EAF4FF" opacity="0.76"/>
+
+          <polygon points="595,350 735,212 825,350" fill="url(#mountain-mid)"/>
+          <polygon points="735,212 782,268 756,258 738,276 718,256 698,266" fill="#EAF4FF" opacity="0.78"/>
+
+          <!-- Distant Midnight Silhouettes -->
+          <g fill="#0B1D3A" opacity="0.92">
+            <polygon points="155,326 172,272 189,326"/>
+            <polygon points="182,328 196,282 210,328"/>
+            <polygon points="205,332 216,294 227,332"/>
+            <polygon points="575,332 587,290 599,332"/>
+            <polygon points="596,328 612,276 628,328"/>
+            <polygon points="622,326 636,286 650,326"/>
+          </g>
+        </g>
+
+        <!-- Rolling Snow Ground (Extended Past ViewBox Edges for Edge-to-Edge Coverage) -->
+        <path d="M-500,342 C-320,310 -120,347.3 -10,328 Q195,292 405,324 T815,318 C895,302.8 1110,348 1300,336 L1300,395 L-500,395 Z" fill="url(#snow-hill-far)"/>
+        <path d="M-500,360 C-330,334 -120,363.3 -10,348 Q220,316 420,344 T815,340 C905,325.2 1120,366 1300,356 L1300,395 L-500,395 Z" fill="url(#snow-hill-near)"/>
+
+        <!-- Contact Shadows Under Tree & Gifts -->
+        <ellipse cx="400" cy="364" rx="126" ry="12" fill="#0B1D3A" opacity="0.18"/>
+        <ellipse cx="305" cy="368" rx="44" ry="7" fill="#0B1D3A" opacity="0.15"/>
+        <ellipse cx="498" cy="368" rx="42" ry="7" fill="#0B1D3A" opacity="0.15"/>
+
+        <!-- Hero Midnight-Frost Christmas Tree (No green; strictly Midnight, Frost, Gold, Berry) -->
+        <g class="christmas-tree">
+          <!-- Pedestal Trunk (Gold shaded with Midnight) -->
+          <rect x="387" y="318" width="26" height="44" rx="3" fill="#0B1D3A"/>
+          <rect x="387" y="318" width="26" height="44" rx="3" fill="#E0A526" opacity="0.58"/>
+          <rect x="394" y="318" width="8" height="44" fill="#E0A526" opacity="0.35"/>
+
+          <!-- Tier 5 (Bottom widest boughs) -->
+          <path d="M400 226 L516 322 Q458 336 400 326 Q342 336 284 322 Z" fill="#0B1D3A"/>
+          <path d="M400 226 L516 322 Q458 336 400 326 Q342 336 284 322 Z" fill="#EAF4FF" opacity="0.09"/>
+          <path d="M400 226 L516 322 Q458 336 400 326 Z" fill="#EAF4FF" opacity="0.05"/>
+          <path d="M284 322 Q314 316 336 326 Q368 318 400 326 Q432 318 464 326 Q486 316 516 322 Q498 311 482 315 Q450 310 400 318 Q350 310 318 315 Q302 311 284 322 Z" fill="#EAF4FF" opacity="0.9"/>
+
+          <!-- Tier 4 -->
+          <path d="M400 182 L494 268 Q447 280 400 272 Q353 280 306 268 Z" fill="#0B1D3A"/>
+          <path d="M400 182 L494 268 Q447 280 400 272 Q353 280 306 268 Z" fill="#EAF4FF" opacity="0.12"/>
+          <path d="M400 182 L494 268 Q447 280 400 272 Z" fill="#EAF4FF" opacity="0.06"/>
+          <path d="M306 268 Q334 262 354 271 Q378 264 400 272 Q422 264 446 271 Q466 262 494 268 Q478 258 462 262 Q434 257 400 264 Q366 257 338 262 Q322 258 306 268 Z" fill="#EAF4FF" opacity="0.92"/>
+
+          <!-- Tier 3 -->
+          <path d="M400 140 L474 216 Q437 226 400 219 Q363 226 326 216 Z" fill="#0B1D3A"/>
+          <path d="M400 140 L474 216 Q437 226 400 219 Q363 226 326 216 Z" fill="#EAF4FF" opacity="0.15"/>
+          <path d="M400 140 L474 216 Q437 226 400 219 Z" fill="#EAF4FF" opacity="0.07"/>
+          <path d="M326 216 Q350 211 366 219 Q384 213 400 219 Q416 213 434 219 Q450 211 474 216 Q460 207 446 211 Q424 206 400 212 Q376 206 354 211 Q340 207 326 216 Z" fill="#EAF4FF" opacity="0.93"/>
+
+          <!-- Tier 2 -->
+          <path d="M400 102 L454 166 Q427 175 400 169 Q373 175 346 166 Z" fill="#0B1D3A"/>
+          <path d="M400 102 L454 166 Q427 175 400 169 Q373 175 346 166 Z" fill="#EAF4FF" opacity="0.19"/>
+          <path d="M400 102 L454 166 Q427 175 400 169 Z" fill="#EAF4FF" opacity="0.08"/>
+          <path d="M346 166 Q365 162 378 168 Q390 163 400 169 Q410 163 422 168 Q435 162 454 166 Q442 158 430 161 Q415 157 400 162 Q385 157 370 161 Q358 158 346 166 Z" fill="#EAF4FF" opacity="0.94"/>
+
+          <!-- Tier 1 (Top crown) -->
+          <path d="M400 66 L434 118 Q417 125 400 120 Q383 125 366 118 Z" fill="#0B1D3A"/>
+          <path d="M400 66 L434 118 Q417 125 400 120 Q383 125 366 118 Z" fill="#EAF4FF" opacity="0.24"/>
+          <path d="M400 66 L434 118 Q417 125 400 120 Z" fill="#EAF4FF" opacity="0.09"/>
+          <path d="M366 118 Q383 114 400 120 Q417 114 434 118 Q424 111 414 114 Q400 110 386 114 Q376 111 366 118 Z" fill="#EAF4FF" opacity="0.95"/>
+
+          <!-- Sweeping Golden Garland Ribbons -->
+          <path d="M372 114 Q404 134 430 120" fill="none" stroke="#E0A526" stroke-width="2.4" stroke-linecap="round" opacity="0.9"/>
+          <path d="M352 164 Q402 190 450 168" fill="none" stroke="#E0A526" stroke-width="2.6" stroke-linecap="round" opacity="0.9"/>
+          <path d="M332 214 Q400 248 470 218" fill="none" stroke="#E0A526" stroke-width="2.8" stroke-linecap="round" opacity="0.9"/>
+          <path d="M312 266 Q400 308 490 270" fill="none" stroke="#E0A526" stroke-width="3" stroke-linecap="round" opacity="0.9"/>
+
+          <!-- Ornaments (Berry, Gold, Frost Baubles) -->
+          <g>
+            <!-- Tier 1 -->
+            <circle cx="392" cy="106" r="5" fill="#9B1B4B"/>
+            <circle cx="390.5" cy="104.5" r="1.4" fill="#EAF4FF" opacity="0.8"/>
+            <circle cx="410" cy="112" r="4.5" fill="#E0A526"/>
+            <circle cx="408.5" cy="110.5" r="1.3" fill="#EAF4FF" opacity="0.85"/>
+
+            <!-- Tier 2 -->
+            <circle cx="378" cy="148" r="5.8" fill="#E0A526"/>
+            <circle cx="376" cy="146" r="1.6" fill="#EAF4FF" opacity="0.85"/>
+            <circle cx="422" cy="152" r="6" fill="#9B1B4B"/>
+            <circle cx="420" cy="150" r="1.7" fill="#EAF4FF" opacity="0.8"/>
+            <circle cx="400" cy="158" r="4.8" fill="#EAF4FF"/>
+
+            <!-- Tier 3 -->
+            <circle cx="358" cy="198" r="6.5" fill="#9B1B4B"/>
+            <circle cx="356" cy="196" r="1.8" fill="#EAF4FF" opacity="0.85"/>
+            <circle cx="402" cy="192" r="6.2" fill="#E0A526"/>
+            <circle cx="400" cy="190" r="1.7" fill="#EAF4FF" opacity="0.85"/>
+            <circle cx="442" cy="202" r="6.5" fill="#9B1B4B"/>
+            <circle cx="440" cy="200" r="1.8" fill="#EAF4FF" opacity="0.85"/>
+
+            <!-- Tier 4 -->
+            <circle cx="338" cy="252" r="7" fill="#E0A526"/>
+            <circle cx="335.5" cy="249.5" r="2" fill="#EAF4FF" opacity="0.85"/>
+            <circle cx="384" cy="246" r="6.8" fill="#9B1B4B"/>
+            <circle cx="382" cy="244" r="1.9" fill="#EAF4FF" opacity="0.8"/>
+            <circle cx="426" cy="254" r="6" fill="#EAF4FF"/>
+            <circle cx="462" cy="250" r="7.2" fill="#E0A526"/>
+            <circle cx="459.5" cy="247.5" r="2" fill="#EAF4FF" opacity="0.85"/>
+
+            <!-- Tier 5 -->
+            <circle cx="318" cy="304" r="7.5" fill="#9B1B4B"/>
+            <circle cx="315.5" cy="301.5" r="2" fill="#EAF4FF" opacity="0.85"/>
+            <circle cx="364" cy="296" r="7" fill="#EAF4FF"/>
+            <circle cx="405" cy="308" r="7.6" fill="#E0A526"/>
+            <circle cx="402.5" cy="305.5" r="2" fill="#EAF4FF" opacity="0.88"/>
+            <circle cx="448" cy="298" r="7.4" fill="#9B1B4B"/>
+            <circle cx="445.5" cy="295.5" r="2" fill="#EAF4FF" opacity="0.85"/>
+            <circle cx="484" cy="306" r="6.8" fill="#E0A526"/>
+          </g>
+
+          <!-- Radiant Golden Star Topper -->
+          <g class="tree-star">
+            <circle cx="400" cy="54" r="32" fill="url(#star-aura)"/>
+            <path d="M400 32 L406 47 L422 48 L409 58 L414 74 L400 65 L386 74 L391 58 L378 48 L394 47 Z" fill="#E0A526"/>
+            <path d="M400 37 L404 48 L415 49 L406 56 L409 67 L400 61 L391 67 L394 56 L385 49 L396 48 Z" fill="#EAF4FF" opacity="0.72"/>
+          </g>
+        </g>
+
+        <!-- Decorative Gift Boxes Around Tree Base -->
+        <!-- Left Tall Berry Box -->
+        <g transform="translate(274 316)">
+          <rect x="0" y="10" width="48" height="42" rx="3" fill="#9B1B4B"/>
+          <rect x="26" y="10" width="22" height="42" rx="2" fill="#0B1D3A" opacity="0.28"/>
+          <rect x="-2" y="6" width="52" height="9" rx="2" fill="#9B1B4B"/>
+          <rect x="-2" y="6" width="52" height="9" rx="2" fill="#EAF4FF" opacity="0.16"/>
+          <rect x="20" y="6" width="8" height="46" fill="#E0A526"/>
+          <rect x="0" y="27" width="48" height="7" fill="#E0A526"/>
+          <path d="M24 6 C14 -3 9 5 18 7 Z" fill="#E0A526"/>
+          <path d="M24 6 C34 -3 39 5 30 7 Z" fill="#E0A526"/>
+          <circle cx="24" cy="6" r="3" fill="#EAF4FF"/>
+        </g>
+
+        <!-- Left Front Small Frost Box -->
+        <g transform="translate(314 334)">
+          <rect x="0" y="8" width="34" height="30" rx="2.5" fill="#EAF4FF"/>
+          <rect x="18" y="8" width="16" height="30" rx="2" fill="#0B1D3A" opacity="0.16"/>
+          <rect x="-2" y="4" width="38" height="7" rx="1.5" fill="#EAF4FF"/>
+          <rect x="14" y="4" width="6" height="34" fill="#9B1B4B"/>
+          <path d="M17 4 C10 -3 6 3 13 5 Z" fill="#9B1B4B"/>
+          <path d="M17 4 C24 -3 28 3 21 5 Z" fill="#9B1B4B"/>
+        </g>
+
+        <!-- Right Gold Box -->
+        <g transform="translate(454 326)">
+          <rect x="0" y="8" width="44" height="36" rx="3" fill="#E0A526"/>
+          <rect x="24" y="8" width="20" height="36" rx="2" fill="#0B1D3A" opacity="0.22"/>
+          <rect x="-2" y="4" width="48" height="8" rx="2" fill="#E0A526"/>
+          <rect x="-2" y="4" width="48" height="8" rx="2" fill="#EAF4FF" opacity="0.2"/>
+          <rect x="18" y="4" width="8" height="40" fill="#9B1B4B"/>
+          <rect x="0" y="22" width="44" height="6" fill="#9B1B4B"/>
+          <path d="M22 4 C13 -4 8 3 17 5 Z" fill="#9B1B4B"/>
+          <path d="M22 4 C31 -4 36 3 27 5 Z" fill="#9B1B4B"/>
+          <circle cx="22" cy="4" r="2.8" fill="#EAF4FF"/>
+        </g>
+
+        <!-- Right Accent Midnight Box -->
+        <g transform="translate(492 338)">
+          <rect x="0" y="7" width="32" height="27" rx="2.5" fill="#0B1D3A" stroke="#EAF4FF" stroke-opacity="0.24" stroke-width="1"/>
+          <rect x="0" y="7" width="17" height="27" rx="2" fill="#EAF4FF" opacity="0.1"/>
+          <rect x="-2" y="3" width="36" height="7" rx="1.5" fill="#0B1D3A" stroke="#EAF4FF" stroke-opacity="0.24" stroke-width="1"/>
+          <rect x="-2" y="3" width="36" height="7" rx="1.5" fill="#EAF4FF" opacity="0.14"/>
+          <rect x="13" y="3" width="6" height="31" fill="#E0A526"/>
+          <path d="M16 3 C10 -3 6 2 12 4 Z" fill="#E0A526"/>
+          <path d="M16 3 C22 -3 26 2 20 4 Z" fill="#E0A526"/>
+        </g>
+
+        <!-- Snowman (Left Snowy Hill — Frost, Midnight, Berry, Gold) -->
+        <g class="scene-snowman" transform="translate(188 262)">
+          <!-- Ground Shadow -->
+          <ellipse cx="0" cy="96" rx="28" ry="6" fill="#0B1D3A" opacity="0.18"/>
+          <!-- Stick Arms -->
+          <path d="M-18 42 L-37 26 M-30 32 L-34 21 M18 42 L37 25 M30 31 L36 20" fill="none" stroke="#0B1D3A" stroke-width="2.6" stroke-linecap="round" opacity="0.88"/>
+          <!-- Bottom Snowball -->
+          <circle cx="0" cy="70" r="25.5" fill="#EAF4FF" stroke="#0B1D3A" stroke-opacity="0.16" stroke-width="1.2"/>
+          <path d="M6 45 A25.5 25.5 0 0 1 6 95 A21 25.5 0 0 0 6 45 Z" fill="#0B1D3A" opacity="0.09"/>
+          <!-- Middle Snowball -->
+          <circle cx="0" cy="40" r="18.5" fill="#EAF4FF" stroke="#0B1D3A" stroke-opacity="0.16" stroke-width="1.2"/>
+          <path d="M4 22 A18.5 18.5 0 0 1 4 58 A15 18.5 0 0 0 4 22 Z" fill="#0B1D3A" opacity="0.09"/>
+          <!-- Buttons -->
+          <circle cx="0" cy="36" r="2.3" fill="#0B1D3A"/>
+          <circle cx="0" cy="46" r="2.3" fill="#0B1D3A"/>
+          <circle cx="0" cy="63" r="2.4" fill="#0B1D3A"/>
+          <!-- Head Snowball -->
+          <circle cx="0" cy="14" r="14" fill="#EAF4FF" stroke="#0B1D3A" stroke-opacity="0.16" stroke-width="1.2"/>
+          <path d="M3 0.5 A14 14 0 0 1 3 27.5 A11 14 0 0 0 3 0.5 Z" fill="#0B1D3A" opacity="0.08"/>
+          <!-- Berry Scarf -->
+          <path d="M-13.5 23.5 Q0 29 13.5 23.5 Q14.5 28.5 12.5 30.5 Q0 35.5 -12.5 30.5 Q-14.5 28.5 -13.5 23.5 Z" fill="#9B1B4B"/>
+          <path d="M4 27.5 L12.5 47.5 L3.5 49.5 L-2 29.5 Z" fill="#9B1B4B"/>
+          <path d="M4 27.5 L7.5 48.5 L12.5 47.5 Z" fill="#0B1D3A" opacity="0.2"/>
+          <line x1="3.8" y1="45.5" x2="11.2" y2="44" stroke="#E0A526" stroke-width="1.8" stroke-linecap="round"/>
+          <!-- Face: Midnight Eyes, Smile & Gold Carrot Nose -->
+          <circle cx="-4.8" cy="10.8" r="1.8" fill="#0B1D3A"/>
+          <circle cx="4.8" cy="10.8" r="1.8" fill="#0B1D3A"/>
+          <circle cx="-4.5" cy="18.2" r="1.1" fill="#0B1D3A"/>
+          <circle cx="-1.5" cy="19.5" r="1.1" fill="#0B1D3A"/>
+          <circle cx="1.5" cy="19.5" r="1.1" fill="#0B1D3A"/>
+          <circle cx="4.5" cy="18.2" r="1.1" fill="#0B1D3A"/>
+          <path d="M0 13.2 L12 15.6 L0 17.8 Z" fill="#E0A526"/>
+          <path d="M0 15.8 L12 15.6 L0 17.8 Z" fill="#0B1D3A" opacity="0.16"/>
+          <!-- Winter Hat (Midnight & Berry) -->
+          <path d="M-10 -0.5 L-8 -16 Q0 -18 8 -16 L10 -0.5 Z" fill="#0B1D3A"/>
+          <rect x="-9.6" y="-5" width="19.2" height="4" fill="#9B1B4B"/>
+          <rect x="-14.5" y="-1.5" width="29" height="4.2" rx="2.1" fill="#0B1D3A"/>
+          <circle cx="8" cy="-3" r="1.3" fill="#E0A526"/>
+        </g>
+
+        <!-- Santa Claus (Right Snowy Hill — Berry, Frost, Midnight, Gold) -->
+        <g class="scene-santa" transform="translate(608 258)">
+          <!-- Ground Shadow -->
+          <ellipse cx="0" cy="98" rx="30" ry="6.5" fill="#0B1D3A" opacity="0.18"/>
+          <!-- Boots -->
+          <path d="M-14 82 L-4 82 L-4 94 Q-14 96 -18 92 Q-19 86 -14 82 Z" fill="#0B1D3A"/>
+          <path d="M4 82 L14 82 Q19 86 18 92 Q14 96 4 94 Z" fill="#0B1D3A"/>
+          <!-- Trousers -->
+          <rect x="-13" y="72" width="10" height="12" rx="2" fill="#9B1B4B"/>
+          <rect x="3" y="72" width="10" height="12" rx="2" fill="#9B1B4B"/>
+          <!-- Waving Left Arm & Resting Right Arm -->
+          <path d="M-18 37 Q-30 28 -32 17" fill="none" stroke="#9B1B4B" stroke-width="9.5" stroke-linecap="round"/>
+          <circle cx="-32" cy="18" r="4.6" fill="#EAF4FF"/>
+          <circle cx="-33" cy="12" r="4.5" fill="#0B1D3A"/>
+          <path d="M18 37 Q27 48 24 59" fill="none" stroke="#9B1B4B" stroke-width="9.5" stroke-linecap="round"/>
+          <circle cx="24" cy="58" r="4.6" fill="#EAF4FF"/>
+          <circle cx="23" cy="64" r="4.5" fill="#0B1D3A"/>
+          <!-- Berry Santa Coat -->
+          <path d="M-19 33 Q-24 52 -22 72 L22 72 Q24 52 19 33 Q11 27 0 27 Q-11 27 -19 33 Z" fill="#9B1B4B"/>
+          <path d="M6 29 Q18 46 16 72 L22 72 Q24 52 19 33 Q13 28 6 29 Z" fill="#0B1D3A" opacity="0.16"/>
+          <!-- Frost Vertical Coat Trim & Hem Fur -->
+          <rect x="-3.4" y="32" width="6.8" height="39" fill="#EAF4FF" opacity="0.94"/>
+          <rect x="-23.5" y="68" width="47" height="7.5" rx="3.7" fill="#EAF4FF" stroke="#0B1D3A" stroke-opacity="0.1" stroke-width="0.8"/>
+          <!-- Midnight Belt & Gold Buckle -->
+          <rect x="-22" y="53" width="44" height="6.2" rx="1.8" fill="#0B1D3A"/>
+          <rect x="-6.8" y="51.6" width="13.6" height="9" rx="1.8" fill="#E0A526"/>
+          <rect x="-3.2" y="54" width="6.4" height="4.2" rx="0.8" fill="#0B1D3A"/>
+          <!-- Head (Warm Frost-Gold Tint, Friendly Features) -->
+          <circle cx="0" cy="18" r="13.2" fill="#EAF4FF"/>
+          <circle cx="0" cy="18" r="13.2" fill="#E0A526" opacity="0.22"/>
+          <circle cx="-6.8" cy="19.5" r="2.4" fill="#9B1B4B" opacity="0.24"/>
+          <circle cx="6.8" cy="19.5" r="2.4" fill="#9B1B4B" opacity="0.24"/>
+          <circle cx="-4.3" cy="15.2" r="1.6" fill="#0B1D3A"/>
+          <circle cx="4.3" cy="15.2" r="1.6" fill="#0B1D3A"/>
+          <!-- Fluffy Frost Beard & Moustache -->
+          <path d="M-13.5 19 Q-15 34 0 38 Q15 34 13.5 19 Q7.5 23.5 0 22.5 Q-7.5 23.5 -13.5 19 Z" fill="#EAF4FF" stroke="#0B1D3A" stroke-opacity="0.12" stroke-width="0.8"/>
+          <path d="M-9.5 21 Q-4.5 17.8 0 20.8 Q4.5 17.8 9.5 21 Q5.5 24.8 0 22.8 Q-5.5 24.8 -9.5 21 Z" fill="#EAF4FF" stroke="#0B1D3A" stroke-opacity="0.1" stroke-width="0.6"/>
+          <circle cx="0" cy="18.8" r="2.2" fill="#9B1B4B" opacity="0.58"/>
+          <!-- Santa Hat (Berry Cone, Frost Trim & Pom-Pom) -->
+          <path d="M-13.5 10 Q-10 -11 7.5 -13.5 Q15.5 -13.5 20.5 -3.5 Q11.5 -5.5 3.5 -1.8 Q9.5 4 13.5 10 Z" fill="#9B1B4B"/>
+          <path d="M3.5 -1.8 Q11.5 -5.5 20.5 -3.5 Q16 -9.5 10 -11.8 Q5 -7 3.5 -1.8 Z" fill="#0B1D3A" opacity="0.15"/>
+          <rect x="-15" y="6.2" width="30" height="6.2" rx="3.1" fill="#EAF4FF"/>
+          <circle cx="21" cy="-2.8" r="4.4" fill="#EAF4FF"/>
+        </g>
+
+        <!-- Foreground Left Framing Tree (Smaller than hero, deep Midnight-Frost) -->
+        <g class="side-tree side-tree--left">
+          <ellipse cx="72" cy="371" rx="54" ry="6.5" fill="#0B1D3A" opacity="0.16"/>
+          <!-- Trunk -->
+          <rect x="64" y="339" width="16" height="31" rx="2.5" fill="#0B1D3A"/>
+          <rect x="64" y="339" width="16" height="31" rx="2.5" fill="#E0A526" opacity="0.56"/>
+          <rect x="68" y="339" width="5" height="31" fill="#E0A526" opacity="0.34"/>
+          <!-- Tier 4 (Bottom) -->
+          <path d="M72 280 L134 340 Q103 349 72 343 Q41 349 10 340 Z" fill="#0B1D3A"/>
+          <path d="M72 280 L134 340 Q103 349 72 343 Q41 349 10 340 Z" fill="#EAF4FF" opacity="0.09"/>
+          <path d="M72 280 L134 340 Q103 349 72 343 Z" fill="#EAF4FF" opacity="0.05"/>
+          <path d="M10 340 Q26 336 39 342 Q56 337 72 343 Q88 337 105 342 Q118 336 134 340 Q124 333 114 336 Q94 332 72 337 Q50 332 30 336 Q20 333 10 340 Z" fill="#EAF4FF" opacity="0.88"/>
+          <!-- Tier 3 (Selective snow tips) -->
+          <path d="M72 242 L122 300 Q97 308 72 302 Q47 308 22 300 Z" fill="#0B1D3A"/>
+          <path d="M72 242 L122 300 Q97 308 72 302 Q47 308 22 300 Z" fill="#EAF4FF" opacity="0.12"/>
+          <path d="M72 242 L122 300 Q97 308 72 302 Z" fill="#EAF4FF" opacity="0.06"/>
+          <path d="M22 300 Q34 295 48 302 Q36 293 22 300 Z" fill="#EAF4FF" opacity="0.86"/>
+          <path d="M94 302 Q110 295 122 300 Q108 293 94 302 Z" fill="#EAF4FF" opacity="0.88"/>
+          <!-- Tier 2 -->
+          <path d="M72 204 L110 258 Q91 265 72 260 Q53 265 34 258 Z" fill="#0B1D3A"/>
+          <path d="M72 204 L110 258 Q91 265 72 260 Q53 265 34 258 Z" fill="#EAF4FF" opacity="0.16"/>
+          <path d="M72 204 L110 258 Q91 265 72 260 Z" fill="#EAF4FF" opacity="0.07"/>
+          <path d="M34 258 Q48 254 57 260 Q65 256 72 260 Q79 256 87 260 Q96 254 110 258 Q101 252 93 255 Q82 251 72 255 Q62 251 51 255 Q43 252 34 258 Z" fill="#EAF4FF" opacity="0.91"/>
+          <!-- Tier 1 (Crown) -->
+          <path d="M72 168 L98 216 Q85 221 72 217 Q59 221 46 216 Z" fill="#0B1D3A"/>
+          <path d="M72 168 L98 216 Q85 221 72 217 Q59 221 46 216 Z" fill="#EAF4FF" opacity="0.22"/>
+          <path d="M72 168 L98 216 Q85 221 72 217 Z" fill="#EAF4FF" opacity="0.08"/>
+          <path d="M46 216 Q59 213 72 217 Q85 213 98 216 Q91 211 84 213 Q72 210 60 213 Q53 211 46 216 Z" fill="#EAF4FF" opacity="0.93"/>
+          <!-- Ornaments -->
+          <circle cx="66" cy="204" r="3.1" fill="#9B1B4B"/>
+          <circle cx="65" cy="203" r="0.9" fill="#EAF4FF" opacity="0.82"/>
+          <circle cx="83" cy="244" r="3.6" fill="#E0A526"/>
+          <circle cx="82" cy="243" r="1" fill="#EAF4FF" opacity="0.84"/>
+          <circle cx="52" cy="285" r="4" fill="#9B1B4B"/>
+          <circle cx="50.8" cy="283.8" r="1.1" fill="#EAF4FF" opacity="0.82"/>
+          <circle cx="89" cy="290" r="3.8" fill="#E0A526"/>
+          <circle cx="87.8" cy="288.8" r="1.1" fill="#EAF4FF" opacity="0.84"/>
+          <circle cx="36" cy="328" r="4.2" fill="#E0A526"/>
+          <circle cx="34.8" cy="326.8" r="1.2" fill="#EAF4FF" opacity="0.84"/>
+          <circle cx="66" cy="322" r="4.1" fill="#9B1B4B"/>
+          <circle cx="64.8" cy="320.8" r="1.1" fill="#EAF4FF" opacity="0.82"/>
+          <circle cx="104" cy="330" r="4.2" fill="#E0A526"/>
+          <circle cx="102.8" cy="328.8" r="1.2" fill="#EAF4FF" opacity="0.84"/>
+          <!-- Small Gold Star Topper -->
+          <circle cx="72" cy="160" r="15" fill="url(#star-aura)" opacity="0.65"/>
+          <path d="M72 148 L75 156 L83.5 156.5 L76.8 161.6 L79.2 170 L72 165.2 L64.8 170 L67.2 161.6 L60.5 156.5 L69 156 Z" fill="#E0A526"/>
+          <path d="M72 151.5 L74.1 157 L80 157.4 L75.3 161 L77 166.8 L72 163.5 L67 166.8 L68.7 161 L64 157.4 L69.9 157 Z" fill="#EAF4FF" opacity="0.65"/>
+        </g>
+
+        <!-- Foreground Right Framing Tree (Slimmer & slightly deeper for natural balance) -->
+        <g class="side-tree side-tree--right">
+          <ellipse cx="724" cy="365" rx="46" ry="5.5" fill="#0B1D3A" opacity="0.16"/>
+          <!-- Trunk -->
+          <rect x="717" y="335" width="14" height="29" rx="2.2" fill="#0B1D3A"/>
+          <rect x="717" y="335" width="14" height="29" rx="2.2" fill="#E0A526" opacity="0.56"/>
+          <rect x="721" y="335" width="4.5" height="29" fill="#E0A526" opacity="0.34"/>
+          <!-- Tier 4 (Bottom) -->
+          <path d="M724 284 L776 336 Q750 344 724 339 Q698 344 672 336 Z" fill="#0B1D3A"/>
+          <path d="M724 284 L776 336 Q750 344 724 339 Q698 344 672 336 Z" fill="#EAF4FF" opacity="0.09"/>
+          <path d="M724 284 L776 336 Q750 344 724 339 Z" fill="#EAF4FF" opacity="0.05"/>
+          <path d="M672 336 Q685 332 697 338 Q710 333 724 339 Q738 333 751 338 Q763 332 776 336 Q767 330 759 333 Q742 329 724 334 Q706 329 689 333 Q681 330 672 336 Z" fill="#EAF4FF" opacity="0.88"/>
+          <!-- Tier 3 (Selective snow tips) -->
+          <path d="M724 250 L766 300 Q745 307 724 302 Q703 307 682 300 Z" fill="#0B1D3A"/>
+          <path d="M724 250 L766 300 Q745 307 724 302 Q703 307 682 300 Z" fill="#EAF4FF" opacity="0.12"/>
+          <path d="M724 250 L766 300 Q745 307 724 302 Z" fill="#EAF4FF" opacity="0.06"/>
+          <path d="M682 300 Q693 295 705 302 Q694 293 682 300 Z" fill="#EAF4FF" opacity="0.86"/>
+          <path d="M743 302 Q755 295 766 300 Q754 293 743 302 Z" fill="#EAF4FF" opacity="0.88"/>
+          <!-- Tier 2 -->
+          <path d="M724 218 L756 264 Q740 270 724 266 Q708 270 692 264 Z" fill="#0B1D3A"/>
+          <path d="M724 218 L756 264 Q740 270 724 266 Q708 270 692 264 Z" fill="#EAF4FF" opacity="0.16"/>
+          <path d="M724 218 L756 264 Q740 270 724 266 Z" fill="#EAF4FF" opacity="0.07"/>
+          <path d="M692 264 Q704 260 712 266 Q718 262 724 266 Q730 262 736 266 Q744 260 756 264 Q749 258 742 261 Q733 257 724 261 Q715 257 706 261 Q699 258 692 264 Z" fill="#EAF4FF" opacity="0.91"/>
+          <!-- Tier 1 (Crown) -->
+          <path d="M724 186 L746 228 Q735 233 724 229 Q713 233 702 228 Z" fill="#0B1D3A"/>
+          <path d="M724 186 L746 228 Q735 233 724 229 Q713 233 702 228 Z" fill="#EAF4FF" opacity="0.22"/>
+          <path d="M724 186 L746 228 Q735 233 724 229 Z" fill="#EAF4FF" opacity="0.08"/>
+          <path d="M702 228 Q713 225 724 229 Q735 225 746 228 Q740 223 734 225 Q724 222 714 225 Q708 223 702 228 Z" fill="#EAF4FF" opacity="0.93"/>
+          <!-- Ornaments -->
+          <circle cx="730" cy="219" r="2.9" fill="#E0A526"/>
+          <circle cx="729" cy="218" r="0.85" fill="#EAF4FF" opacity="0.84"/>
+          <circle cx="712" cy="252" r="3.3" fill="#9B1B4B"/>
+          <circle cx="711" cy="251" r="0.95" fill="#EAF4FF" opacity="0.82"/>
+          <circle cx="704" cy="288" r="3.6" fill="#E0A526"/>
+          <circle cx="703" cy="287" r="1" fill="#EAF4FF" opacity="0.84"/>
+          <circle cx="742" cy="290" r="3.7" fill="#9B1B4B"/>
+          <circle cx="741" cy="289" r="1" fill="#EAF4FF" opacity="0.82"/>
+          <circle cx="694" cy="326" r="3.9" fill="#9B1B4B"/>
+          <circle cx="693" cy="325" r="1.1" fill="#EAF4FF" opacity="0.82"/>
+          <circle cx="722" cy="320" r="3.8" fill="#E0A526"/>
+          <circle cx="721" cy="319" r="1.1" fill="#EAF4FF" opacity="0.84"/>
+          <circle cx="752" cy="327" r="3.9" fill="#9B1B4B"/>
+          <circle cx="751" cy="326" r="1.1" fill="#EAF4FF" opacity="0.82"/>
+          <!-- Small Gold Star Topper -->
+          <circle cx="724" cy="179" r="14" fill="url(#star-aura)" opacity="0.62"/>
+          <path d="M724 168 L726.7 175.2 L734.4 175.7 L728.3 180.3 L730.5 188 L724 183.6 L717.5 188 L719.7 180.3 L713.6 175.7 L721.3 175.2 Z" fill="#E0A526"/>
+          <path d="M724 171.2 L725.9 176.1 L731.2 176.5 L727 179.7 L728.5 185 L724 182 L719.5 185 L721 179.7 L716.8 176.5 L722.1 176.1 Z" fill="#EAF4FF" opacity="0.65"/>
+        </g>
+      </svg>
+
+      <!-- CSS Snowfall Layer (Pauses whenever an input field is focused) -->
+      <div class="snowfall" aria-hidden="true">
+        <span class="flake flake--1"><span class="flake__core"></span></span>
+        <span class="flake flake--2"><span class="flake__core"></span></span>
+        <span class="flake flake--3"><span class="flake__core">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#EAF4FF" stroke-width="1.6" stroke-linecap="round">
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <line x1="3.3" y1="7" x2="20.7" y2="17"/>
+            <line x1="20.7" y1="7" x2="3.3" y2="17"/>
+          </svg>
+        </span></span>
+        <span class="flake flake--4"><span class="flake__core"></span></span>
+        <span class="flake flake--5"><span class="flake__core"></span></span>
+        <span class="flake flake--6"><span class="flake__core"></span></span>
+        <span class="flake flake--7"><span class="flake__core">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#EAF4FF" stroke-width="1.6" stroke-linecap="round">
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <line x1="3.3" y1="7" x2="20.7" y2="17"/>
+            <line x1="20.7" y1="7" x2="3.3" y2="17"/>
+          </svg>
+        </span></span>
+        <span class="flake flake--8"><span class="flake__core"></span></span>
+        <span class="flake flake--9"><span class="flake__core"></span></span>
+        <span class="flake flake--10"><span class="flake__core"></span></span>
+        <span class="flake flake--11"><span class="flake__core">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#EAF4FF" stroke-width="1.6" stroke-linecap="round">
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <line x1="3.3" y1="7" x2="20.7" y2="17"/>
+            <line x1="20.7" y1="7" x2="3.3" y2="17"/>
+          </svg>
+        </span></span>
+        <span class="flake flake--12"><span class="flake__core"></span></span>
+        <span class="flake flake--13"><span class="flake__core"></span></span>
+        <span class="flake flake--14"><span class="flake__core"></span></span>
+        <span class="flake flake--15"><span class="flake__core">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#EAF4FF" stroke-width="1.6" stroke-linecap="round">
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <line x1="3.3" y1="7" x2="20.7" y2="17"/>
+            <line x1="20.7" y1="7" x2="3.3" y2="17"/>
+          </svg>
+        </span></span>
+        <span class="flake flake--16"><span class="flake__core"></span></span>
+        <span class="flake flake--17"><span class="flake__core"></span></span>
+        <span class="flake flake--18"><span class="flake__core"></span></span>
+        <span class="flake flake--19"><span class="flake__core">
+          <svg viewBox="0 0 24 24" fill="none" stroke="#EAF4FF" stroke-width="1.6" stroke-linecap="round">
+            <line x1="12" y1="2" x2="12" y2="22"/>
+            <line x1="3.3" y1="7" x2="20.7" y2="17"/>
+            <line x1="20.7" y1="7" x2="3.3" y2="17"/>
+          </svg>
+        </span></span>
+        <span class="flake flake--20"><span class="flake__core"></span></span>
+        <span class="flake flake--21"><span class="flake__core"></span></span>
+        <span class="flake flake--22"><span class="flake__core"></span></span>
+        <span class="flake flake--23"><span class="flake__core"></span></span>
+        <span class="flake flake--24"><span class="flake__core"></span></span>
+      </div>
+    </section>
+
+    <!-- RIGHT (Desktop) / BOTTOM (Mobile): Clean Student Login Panel -->
+    <section class="login-panel" aria-label="Brocamp Campus Student Login">
+      <div class="login-container">
+        <!-- Reusable Official Brototype Logo (Dark Variant on Light Background) -->
+        <div class="brand-lockup">
+          <!-- <svg class="brototype-logo brototype-logo--on-light" viewBox="0 0 216 56" role="img" aria-label="Brototype — Brother You Never Had">
+            <defs>
+              <linearGradient id="bro-box-light-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#445775"/>
+                <stop offset="100%" stop-color="#293C5B"/>
+              </linearGradient>
+              <linearGradient id="totype-light-grad" x1="0%" y1="0%" x2="100%" y2="0%">
+                <stop offset="0%" stop-color="#2E4262"/>
+                <stop offset="100%" stop-color="#0B1D3A"/>
+              </linearGradient>
+            </defs>
+            <rect class="brototype-logo__box" x="0" y="0" width="84" height="39" fill="url(#bro-box-light-grad)"/>
+            <text class="brototype-logo__bro" x="42" y="31.5" text-anchor="middle">BRO</text>
+            <text class="brototype-logo__totype" x="90" y="31.5" fill="url(#totype-light-grad)">TOTYPE</text>
+            <text class="brototype-logo__tagline" x="0.5" y="53" textLength="213" lengthAdjust="spacing">BROTHER YOU NEVER HAD</text>
+          </svg>
+         -->
+        </div>
+
+        <header class="login-header">
+          <h2 class="login-title">Sign in to your portal</h2>
+          <p class="login-subtitle">
+            Welcome back. Enter your 10-digit mobile number and password to light up the night.
+          </p>
+        </header>
+
+        <form class="login-form" action="#login-validated" method="post">
+          <!-- Phone Number Field -->
+          <div class="field-block">
+            <label for="phone" class="field-label">Phone Number</label>
+            <div class="input-shell input-shell--phone">
+              <span class="country-prefix" aria-label="India country code +91">+91</span>
+              <input
+                id="phone"
+                name="phone"
+                type="text"
+                inputmode="numeric"
+                autocomplete="tel-national"
+                placeholder="10-digit mobile number"
+                pattern="[0-9]{10}"
+                maxlength="10"
+                title="Please enter an exact 10-digit phone number (digits 0 to 9 only)."
+                required
+                aria-describedby="phone-error"
+              >
+              <span class="input-status" aria-hidden="true">
+                <svg class="status-check" viewBox="0 0 20 20" fill="none">
+                  <circle cx="10" cy="10" r="9" fill="#E0A526"/>
+                  <path d="M6.2 10.2 L8.8 12.8 L14 7.4" stroke="#0B1D3A" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <p id="phone-error" class="field-error" role="alert">
+              <svg width="14" height="14" viewBox="0 0 16 16" fill="none" aria-hidden="true">
+                <circle cx="8" cy="8" r="7" stroke="#9B1B4B" stroke-width="1.5"/>
+                <line x1="8" y1="4.5" x2="8" y2="8.8" stroke="#9B1B4B" stroke-width="1.6" stroke-linecap="round"/>
+                <circle cx="8" cy="11.5" r="0.9" fill="#9B1B4B"/>
+              </svg>
+              <span>Santa can’t find that number</span>
+            </p>
+          </div>
+
+          <!-- Password Field -->
+          <div class="field-block">
+            <label for="password" class="field-label">Password</label>
+            <div class="input-shell input-shell--password">
+              <span class="input-icon" aria-hidden="true">
+                <svg width="17" height="17" viewBox="0 0 20 20" fill="none">
+                  <rect x="4" y="9" width="12" height="8.5" rx="2.2" stroke="currentColor" stroke-width="1.6"/>
+                  <path d="M6.8 9 V6.5 A3.2 3.2 0 0 1 13.2 6.5 V9" stroke="currentColor" stroke-width="1.6" stroke-linecap="round"/>
+                  <circle cx="10" cy="13.2" r="1.1" fill="currentColor"/>
+                </svg>
+              </span>
+              <input
+                id="password"
+                name="password"
+                type="password"
+                autocomplete="current-password"
+                placeholder="Minimum 8 characters"
+                minlength="8"
+                title="Password must contain at least 8 characters."
+                required
+                aria-describedby="password-hint"
+              >
+              <span class="input-status" aria-hidden="true">
+                <svg class="status-check" viewBox="0 0 20 20" fill="none">
+                  <circle cx="10" cy="10" r="9" fill="#9B1B4B" opacity="0.14"/>
+                  <path d="M6.2 10.2 L8.8 12.8 L14 7.4" stroke="#9B1B4B" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round"/>
+                </svg>
+              </span>
+            </div>
+            <div class="password-meta">
+              <span id="password-hint" class="field-hint">Minimum 8 characters</span>
+              <a href="#forgot-password" class="forgot-link">Forgot password?</a>
+            </div>
+          </div>
+
+          <!-- Login Action Button -->
+          <button type="submit" class="btn-login">
+            <span>Login</span>
+            <svg width="18" height="18" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+              <path d="M4.5 10 H15.5 M11 5.5 L15.5 10 L11 14.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/>
+            </svg>
+          </button>
+
+          <!-- Pure CSS :target notice for Forgot Password (no JS/backend) -->
+          <aside id="forgot-password" class="offline-notice" aria-label="Password recovery help">
+            <p>
+              Password recovery is handled by your campus coordinator. This offline challenge preview verifies input rules locally.
+            </p>
+            <a href="#" class="offline-notice__close">Dismiss</a>
+          </aside>
+        </form>
+
+        <footer class="login-footer">
+          <span class="footer-ornament" aria-hidden="true"></span>
+          <p>Brocamp Campus · Winter Portal 2026</p>
+        </footer>
+      </div>
+    </section>
+  </main>
+</body>
+</html>
